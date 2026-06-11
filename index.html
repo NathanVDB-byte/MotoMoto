@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MotoMoto — Pièces moto, équipements et accessoires performance.">
+  <title>MotoMoto — Pièces & Équipements Moto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<header class="site-header" role="banner">
+  <div class="container site-header__row">
+    <a href="index.html" class="logo" aria-label="MotoMoto — Accueil">
+      <svg class="logo-svg" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <circle cx="19" cy="19" r="18" stroke="#C0392B" stroke-width="2"/>
+        <circle cx="19" cy="19" r="10" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="19" cy="19" r="4" fill="#C0392B"/>
+      </svg>
+      <span class="logo-text">Moto<em>Moto</em></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+      <div class="mobile-nav-head">
+        <span class="logo-text">Moto<em>Moto</em></span>
+        <button type="button" class="mobile-nav-close" id="navClose" aria-label="Fermer le menu">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <a href="index.html#categories" class="nav-link active">Catalogue</a>
+      <a href="promotions.html" class="nav-link">Promotions</a>
+      <a href="index.html#products" class="nav-link">Produits</a>
+      <a href="index.html#newsletter" class="nav-link">Contact</a>
+      <a href="admin.html" class="nav-link nav-admin-link nav-admin-mobile"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Administration</a>
+      <button type="button" class="nav-link nav-mobile-auth" id="mobileAuthBtn">
+        <i class="fa-solid fa-user" aria-hidden="true"></i> Mon compte
+      </button>
+    </nav>
+
+    <div class="search-wrap header-search">
+      <input type="search" id="searchInput" placeholder="Marque, référence…" aria-label="Rechercher">
+      <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+    </div>
+
+    <div class="header-actions">
+      <a href="admin.html" class="btn-admin-nav nav-admin-desktop" title="Administration">
+        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+        <span>Admin</span>
+      </a>
+      <button type="button" class="btn-icon" id="favToggle" aria-label="Favoris">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        <span class="cart-count" data-fav-count aria-label="favoris">0</span>
+      </button>
+      <button type="button" class="btn-icon" id="cartToggle" aria-label="Panier">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button type="button" class="btn-auth" id="authBtn" aria-label="Connexion">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        <span class="auth-btn-label">Connexion</span>
+      </button>
+      <button type="button" class="burger" id="burger" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+</header>
+
+<div class="promo-banner" id="promoBanner">
+  <div class="container">
+    <div class="promo-inner">
+      <p class="promo-text"><strong>🏎️ SOLDES PISTE</strong> — Jusqu'à −20% sur les kits. Livraison offerte dès 99€.</p>
+      <button type="button" class="promo-dismiss" onclick="this.closest('#promoBanner').remove()">Ignorer</button>
+    </div>
+  </div>
+</div>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-stripe" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Pièces · Équipements · Performance</p>
+      <h1 id="heroTitle">La pièce<br><em>qu'il vous faut</em></h1>
+      <p class="hero-sub">Freinage, transmission, carénage, huiles et équipements pilote. Livraison 24–48h.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i> Explorer le catalogue</a>
+        <a href="promotions.html" class="btn btn-secondary btn-lg">Voir les promos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number">2 400+</div><div class="stat-label">Références</div></div>
+        <div class="stat-item"><div class="stat-number">48h</div><div class="stat-label">Livraison</div></div>
+        <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">Marques</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Parcourir par</p>
+      <h2 class="section-title">Catégories</h2>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="products-layout">
+      <div class="filters-overlay" id="filtersOverlay" aria-hidden="true"></div>
+      <aside class="filters-sidebar" id="filtersSidebar" aria-label="Filtres">
+        <div class="filters-sidebar-head">
+          <h2 class="filters-title"><i class="fa-solid fa-sliders"></i> Filtres</h2>
+          <button type="button" class="filters-close" id="filtersClose" aria-label="Fermer les filtres"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="filter-group">
+          <p class="filter-group-title">Marques</p>
+          <div id="brandsFilter"></div>
+        </div>
+        <div class="filter-group">
+          <p class="filter-group-title">Prix (€)</p>
+          <div class="price-range">
+            <input type="number" id="priceMin" class="form-input" placeholder="Min" min="0">
+            <input type="number" id="priceMax" class="form-input" placeholder="Max" min="0">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-option"><input type="checkbox" id="inStockFilter"> En stock seulement</label>
+        </div>
+        <button type="button" class="btn btn-primary" id="applyFilters" style="width:100%">Appliquer</button>
+        <button type="button" class="btn btn-ghost" id="resetFilters" style="width:100%;margin-top:8px">Réinitialiser</button>
+      </aside>
+
+      <div class="products-main">
+        <div class="products-toolbar">
+          <p class="products-count" id="productsCount"></p>
+          <div class="products-toolbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="filtersToggle"><i class="fa-solid fa-filter"></i> Filtres</button>
+            <select class="sort-select" id="sortSelect" aria-label="Trier">
+              <option value="default">Par défaut</option>
+              <option value="featured">Mis en avant</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name-asc">Nom A→Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-section" id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <h2>Restez informé</h2>
+      <p>Promos exclusives et nouvelles références dans votre boîte mail.</p>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" class="form-input" id="newsletterEmail" placeholder="votre@email.com" required>
+        <button type="submit" class="btn btn-primary">S'inscrire</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="logo-text" style="color:#fff">Moto<em>Moto</em></span>
+        <p class="footer-brand-desc">Spécialiste pièces détachées et équipements moto.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Boutique</p>
+        <ul class="footer-links">
+          <li><a href="index.html#products">Catalogue</a></li>
+          <li><a href="promotions.html">Promotions</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@motomoto.fr">contact@motomoto.fr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 MotoMoto. Tous droits réservés.</span>
+      <span>Auto-hébergé · Firebase Firestore</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Favoris -->
+<div class="cart-overlay" id="favOverlay"></div>
+<aside class="cart-drawer" id="favDrawer" aria-label="Favoris">
+  <div class="cart-header">
+    <h2 class="cart-title"><i class="fa-solid fa-heart" style="color:var(--red)"></i> Mes favoris</h2>
+    <button type="button" class="cart-close" id="favClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="favItems"></div>
+</aside>
+
+<!-- Panier -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="cart-header">
+    <h2 class="cart-title"><i class="fa-solid fa-cart-shopping" style="color:var(--red)"></i> Mon panier</h2>
+    <button type="button" class="cart-close" id="cartClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>Sous-total</span><span id="cartTotal">0,00 €</span></div>
+    <button type="button" class="btn btn-primary btn-checkout btn-lg" id="checkoutBtn"><i class="fa-solid fa-lock"></i> Commander</button>
+  </div>
+</aside>
+
+<!-- Modal produit -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalProductName">Détail</h2>
+      <button type="button" class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Auth -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal auth-modal-wrap">
+    <div class="modal-header">
+      <h2 class="modal-title">Mon compte</h2>
+      <button type="button" class="modal-close" id="authModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-tab="login">Connexion</button>
+      <button type="button" class="auth-tab" data-tab="register">Inscription</button>
+    </div>
+    <form class="auth-form" id="loginForm">
+      <div class="form-group"><label class="form-label" for="loginEmail">Email</label><input type="email" id="loginEmail" class="form-input" required></div>
+      <div class="form-group"><label class="form-label" for="loginPassword">Mot de passe</label><input type="password" id="loginPassword" class="form-input" required></div>
+      <p id="loginError" class="form-error"></p>
+      <button type="submit" class="btn btn-primary btn-lg">Se connecter</button>
+      <p class="auth-form-footer"><a href="#" id="forgotPasswordLink">Mot de passe oublié ?</a></p>
+    </form>
+    <form class="auth-form" id="registerForm" style="display:none">
+      <div class="form-group"><label class="form-label" for="regEmail">Email</label><input type="email" id="regEmail" class="form-input" required></div>
+      <div class="form-group"><label class="form-label" for="regPassword">Mot de passe</label><input type="password" id="regPassword" class="form-input" required></div>
+      <div class="form-group"><label class="form-label" for="regPassword2">Confirmer</label><input type="password" id="regPassword2" class="form-input" required></div>
+      <p id="registerError" class="form-error"></p>
+      <button type="submit" class="btn btn-primary btn-lg">Créer mon compte</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotoMoto — Commande (simulation)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<header class="site-header">
+  <div class="container site-header__row">
+    <a href="index.html" class="logo"><span class="logo-text">Moto<em>Moto</em></span></a>
+    <div class="header-actions">
+      <a href="admin.html" class="btn-admin-nav checkout-admin-link" title="Administration"><i class="fa-solid fa-screwdriver-wrench"></i><span>Admin</span></a>
+      <a href="index.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+    </div>
+  </div>
+</header>
+
+<main class="checkout-page">
+  <div class="container">
+    <div class="checkout-loading" id="checkoutLoading">
+      <p><i class="fa-solid fa-spinner fa-spin"></i> Chargement…</p>
+    </div>
+
+    <div class="checkout-login-gate hidden" id="checkoutLoginGate">
+      <div class="checkout-login-card">
+        <h1>Connexion requise</h1>
+        <p>Connectez-vous pour finaliser votre commande.</p>
+        <form id="checkoutLoginForm" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="checkoutLoginEmail">Email</label>
+            <input type="email" id="checkoutLoginEmail" class="form-input" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="checkoutLoginPassword">Mot de passe</label>
+            <input type="password" id="checkoutLoginPassword" class="form-input" required autocomplete="current-password">
+          </div>
+          <p class="form-error" id="checkoutLoginError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-lg checkout-submit">
+            <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+          </button>
+        </form>
+        <p class="checkout-login-alt">Pas encore de compte ? <a href="index.html">Créer un compte sur la boutique</a></p>
+      </div>
+    </div>
+
+    <div class="checkout-layout hidden" id="checkoutFormWrap">
+      <div class="checkout-main">
+        <h1>Finaliser la commande</h1>
+        <p class="checkout-note"><i class="fa-solid fa-flask"></i> Mode simulation — aucun paiement réel ne sera effectué.</p>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <fieldset class="checkout-fieldset">
+            <legend>Coordonnées client</legend>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="cFirstName">Prénom *</label><input type="text" id="cFirstName" class="form-input" required></div>
+              <div class="form-group"><label class="form-label" for="cLastName">Nom *</label><input type="text" id="cLastName" class="form-input" required></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="cEmail">Email *</label><input type="email" id="cEmail" class="form-input" required></div>
+            <div class="form-group"><label class="form-label" for="cPhone">Téléphone</label><input type="tel" id="cPhone" class="form-input"></div>
+            <div class="form-group"><label class="form-label" for="cAddress">Adresse *</label><input type="text" id="cAddress" class="form-input" required></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="cZip">Code postal *</label><input type="text" id="cZip" class="form-input" required></div>
+              <div class="form-group"><label class="form-label" for="cCity">Ville *</label><input type="text" id="cCity" class="form-input" required></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkout-fieldset">
+            <legend>Mode de livraison</legend>
+            <label class="delivery-option"><input type="radio" name="delivery" value="standard" checked> Standard — 6,90 € <span class="delivery-hint">(offert dès 99 €)</span></label>
+            <label class="delivery-option"><input type="radio" name="delivery" value="express"> Express — 12,90 € <span class="delivery-hint">(offert dès 99 €)</span></label>
+          </fieldset>
+
+          <div class="form-group">
+            <label class="form-label" for="cComment">Commentaire (optionnel)</label>
+            <textarea id="cComment" class="form-textarea" rows="3" placeholder="Instructions de livraison…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg checkout-submit">
+            <i class="fa-solid fa-check"></i> Valider la commande (simulation)
+          </button>
+        </form>
+      </div>
+
+      <aside class="checkout-summary" id="checkoutSummary">
+        <h2>Récapitulatif</h2>
+        <div id="summaryItems" class="summary-items"></div>
+        <div class="summary-lines">
+          <div class="summary-line"><span>Sous-total HT</span><span id="sumSubHT">—</span></div>
+          <div class="summary-line"><span>TVA (20 %)</span><span id="sumTVA">—</span></div>
+          <div class="summary-line"><span>Livraison</span><span id="sumShipping">—</span></div>
+          <div class="summary-line summary-total"><span>Total TTC</span><span id="sumTotal">—</span></div>
+        </div>
+        <p class="shipping-note" id="shippingNote"></p>
+      </aside>
+    </div>
+
+    <div class="checkout-success hidden" id="checkoutSuccess">
+      <div class="empty-icon">✅</div>
+      <h2>Commande enregistrée !</h2>
+      <p>Numéro de commande : <strong id="orderNumber">—</strong></p>
+      <p>Statut : <span class="badge badge-stock">En attente</span> (simulation)</p>
+      <a href="index.html" class="btn btn-primary">Retour à la boutique</a>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="js/checkout.js"></script>
+</body>
+</html>

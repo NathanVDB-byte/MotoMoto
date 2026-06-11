@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotoMoto — Promotions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<header class="site-header">
+  <div class="container site-header__row">
+    <a href="index.html" class="logo"><span class="logo-text">Moto<em>Moto</em></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+      <div class="mobile-nav-head">
+        <span class="logo-text">Moto<em>Moto</em></span>
+        <button type="button" class="mobile-nav-close" id="navClose" aria-label="Fermer le menu"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="index.html#categories" class="nav-link">Catalogue</a>
+      <a href="promotions.html" class="nav-link active">Promotions</a>
+      <a href="index.html#products" class="nav-link">Produits</a>
+      <a href="admin.html" class="nav-link nav-admin-link nav-admin-mobile"><i class="fa-solid fa-screwdriver-wrench"></i> Administration</a>
+    </nav>
+    <div class="header-actions">
+      <a href="admin.html" class="btn-admin-nav nav-admin-desktop" title="Administration"><i class="fa-solid fa-screwdriver-wrench"></i><span>Admin</span></a>
+      <a href="index.html" class="btn btn-secondary btn-sm header-back-btn"><i class="fa-solid fa-arrow-left"></i> Boutique</a>
+      <button type="button" class="burger" id="burger" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+</header>
+
+<section class="page-hero promo-hero">
+  <div class="container">
+    <p class="section-label">Offres limitées</p>
+    <h1 class="section-title">Promotions en cours</h1>
+    <p class="page-hero-sub">Pièces et équipements à prix réduits. Stocks limités.</p>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="container">
+    <p class="products-count" id="promoCount"></p>
+    <div class="products-grid" id="promoGrid"></div>
+    <div class="empty-state hidden" id="promoEmpty">
+      <div class="empty-icon">🏷️</div>
+      <h3>Aucune promotion active</h3>
+      <a href="index.html#products" class="btn btn-primary">Voir le catalogue</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container"><div class="footer-bottom"><span>© 2025 MotoMoto</span></div></div>
+</footer>
+
+<script type="module" src="js/promotions.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotoMoto — Administration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div id="accessGuard" class="admin-screen"><p>Vérification des droits…</p></div>
+
+<div id="adminLoginScreen" class="admin-screen hidden">
+  <div class="admin-auth-card">
+    <h1>Moto<span>Moto</span> — Admin</h1>
+    <form id="adminLoginForm" class="admin-auth-form">
+      <div class="form-group"><label class="form-label" for="adminEmail">Email</label><input type="email" id="adminEmail" class="form-input" required></div>
+      <div class="form-group"><label class="form-label" for="adminPassword">Mot de passe</label><input type="password" id="adminPassword" class="form-input" required></div>
+      <p id="adminLoginError" class="form-error"></p>
+      <button type="submit" class="btn btn-primary btn-lg">Accéder</button>
+    </form>
+    <p class="admin-auth-footer"><a href="index.html">← Boutique</a></p>
+  </div>
+</div>
+
+<div id="accessDeniedScreen" class="admin-screen hidden">
+  <div class="admin-auth-card admin-denied">
+    <h2>Accès refusé</h2>
+    <p>Rôle insuffisant pour l'administration.</p>
+    <a href="index.html" class="btn btn-primary">Retour</a>
+    <button type="button" class="btn btn-secondary" id="deniedLogout">Déconnexion</button>
+  </div>
+</div>
+
+<div class="admin-layout hidden" id="adminApp">
+  <button type="button" class="admin-mobile-toggle" id="adminSidebarToggle" aria-label="Menu admin"><i class="fa-solid fa-bars"></i></button>
+  <div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-logo"><span class="logo-text">Moto<em>Moto</em></span><div class="admin-logo-sub">Administration</div></div>
+
+    <button type="button" class="admin-nav-item active" data-panel="dashboard"><i class="fa-solid fa-gauge-high"></i> Tableau de bord</button>
+    <button type="button" class="admin-nav-item" data-panel="products-list" data-roles="admin,approvisionneur"><i class="fa-solid fa-list"></i> Produits</button>
+    <button type="button" class="admin-nav-item" data-panel="product-add" data-roles="admin,approvisionneur"><i class="fa-solid fa-plus"></i> Ajouter produit</button>
+    <button type="button" class="admin-nav-item" data-panel="categories" data-roles="admin"><i class="fa-solid fa-tags"></i> Catégories</button>
+    <button type="button" class="admin-nav-item" data-panel="promotions" data-roles="admin,approvisionneur"><i class="fa-solid fa-percent"></i> Promotions</button>
+    <button type="button" class="admin-nav-item" data-panel="orders" data-roles="admin,modo"><i class="fa-solid fa-box"></i> Commandes</button>
+    <button type="button" class="admin-nav-item" data-panel="users" data-roles="admin"><i class="fa-solid fa-users"></i> Utilisateurs</button>
+
+    <div class="admin-sidebar-footer">
+      <a href="index.html" class="btn btn-ghost admin-sidebar-link"><i class="fa-solid fa-arrow-left"></i> Boutique</a>
+      <button type="button" id="adminLogout" class="btn btn-ghost admin-sidebar-link"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <h1 class="admin-topbar-title" id="adminPageTitle">Tableau de bord</h1>
+      <div class="admin-user">
+        <div class="admin-user-info"><div id="adminUserName">—</div><div id="adminUserRole">—</div></div>
+        <div class="admin-avatar" id="adminAvatar">?</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <section class="admin-panel active" id="panel-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card accent"><div class="stat-card-label">Produits</div><div class="stat-card-value" id="statProducts">—</div></div>
+          <div class="stat-card"><div class="stat-card-label">Catégories</div><div class="stat-card-value" id="statCategories">—</div></div>
+          <div class="stat-card"><div class="stat-card-label">Commandes</div><div class="stat-card-value" id="statOrders">—</div></div>
+          <div class="stat-card"><div class="stat-card-label">Utilisateurs</div><div class="stat-card-value" id="statUsers">—</div></div>
+        </div>
+        <div class="admin-card"><h2>Accès rapide</h2><div id="quickActions" class="quick-actions"></div></div>
+      </section>
+
+      <section class="admin-panel" id="panel-products-list">
+        <div class="panel-header">
+          <h2 class="panel-title">Produits</h2>
+          <input type="search" class="form-input" id="productSearchAdmin" placeholder="Rechercher…">
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table"><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Promo</th><th></th></tr></thead>
+          <tbody id="productsTableBody"></tbody></table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-product-add">
+        <h2 class="panel-title" id="productFormTitle">Ajouter un produit</h2>
+        <form class="product-form" id="productForm">
+          <input type="hidden" id="editProductId">
+          <div class="product-form-grid">
+            <div class="form-group"><label class="form-label" for="fName">Nom *</label><input id="fName" class="form-input" required></div>
+            <div class="form-group"><label class="form-label" for="fBrand">Marque *</label><input id="fBrand" class="form-input" required></div>
+            <div class="form-group"><label class="form-label" for="fSku">SKU</label><input id="fSku" class="form-input"></div>
+            <div class="form-group"><label class="form-label" for="fCategory">Catégorie *</label><select id="fCategory" class="form-select" required></select></div>
+            <div class="form-group"><label class="form-label" for="fPrice">Prix (€) *</label><input type="number" id="fPrice" class="form-input" step="0.01" required></div>
+            <div class="form-group"><label class="form-label" for="fPriceOld">Prix barré</label><input type="number" id="fPriceOld" class="form-input" step="0.01"></div>
+            <div class="form-group"><label class="form-label" for="fPromoPercent">Réduction %</label><input type="number" id="fPromoPercent" class="form-input" min="0" max="99"></div>
+            <div class="form-group"><label class="form-label" for="fStock">Stock *</label><input type="number" id="fStock" class="form-input" required></div>
+            <div class="form-group"><label class="form-label" for="fEmoji">Emoji</label><input id="fEmoji" class="form-input" maxlength="4"></div>
+            <div class="form-group full"><label class="form-label" for="fDesc">Description</label><textarea id="fDesc" class="form-textarea" rows="3"></textarea></div>
+            <div class="form-group full"><label class="form-label" for="fCompat">Compatibilités (1/ligne)</label><textarea id="fCompat" class="form-textarea" rows="2"></textarea></div>
+            <div class="form-group"><label class="form-label" for="fImage">URL image</label><input type="url" id="fImage" class="form-input"></div>
+            <div class="form-group form-check"><input type="checkbox" id="fFeatured"><label for="fFeatured">Mis en avant</label></div>
+            <div class="form-group form-check"><input type="checkbox" id="fIsNew"><label for="fIsNew">Nouveau</label></div>
+            <div class="form-group form-check"><input type="checkbox" id="fIsPromo"><label for="fIsPromo">En promotion</label></div>
+            <div class="form-actions full">
+              <button type="button" class="btn btn-secondary" data-panel="products-list">Annuler</button>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="panel-categories">
+        <div class="panel-header"><h2 class="panel-title">Catégories</h2></div>
+        <form class="admin-inline-form" id="categoryForm">
+          <input type="hidden" id="editCategoryId">
+          <input id="catId" class="form-input" placeholder="id (slug)" required>
+          <input id="catLabel" class="form-input" placeholder="Libellé" required>
+          <input id="catEmoji" class="form-input" placeholder="Emoji" maxlength="4">
+          <input type="number" id="catOrder" class="form-input" placeholder="Ordre" value="0">
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+          <button type="button" class="btn btn-ghost" id="catFormReset">Nouveau</button>
+        </form>
+        <div class="data-table-wrap" style="margin-top:var(--sp-4)">
+          <table class="data-table"><thead><tr><th>ID</th><th>Libellé</th><th>Emoji</th><th>Ordre</th><th>Active</th><th></th></tr></thead>
+          <tbody id="categoriesTableBody"></tbody></table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-promotions">
+        <div class="panel-header"><h2 class="panel-title">Gestion des promotions</h2></div>
+        <p class="form-hint" style="margin-bottom:var(--sp-4)">Activez une promo, définissez le prix barré ou le % de réduction. Les changements sont visibles immédiatement sur le site.</p>
+        <div class="data-table-wrap">
+          <table class="data-table"><thead><tr><th>Produit</th><th>Prix</th><th>Prix barré</th><th>%</th><th>Active</th><th>Actions</th></tr></thead>
+          <tbody id="promoTableBody"></tbody></table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-orders">
+        <div class="panel-header"><h2 class="panel-title">Commandes</h2></div>
+        <div class="data-table-wrap">
+          <table class="data-table"><thead><tr><th>N°</th><th>Client</th><th>Total</th><th>Date</th><th>Statut</th><th></th></tr></thead>
+          <tbody id="ordersTableBody"></tbody></table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-users">
+        <div class="panel-header"><h2 class="panel-title">Utilisateurs</h2></div>
+        <form class="admin-inline-form" id="createUserForm">
+          <input type="email" id="newUserEmail" class="form-input" placeholder="Email" required>
+          <input type="password" id="newUserPassword" class="form-input" placeholder="Mot de passe (8+)" required>
+          <input type="text" id="newUserName" class="form-input" placeholder="Nom affiché">
+          <select id="newUserRole" class="form-select">
+            <option value="acheteur">Acheteur</option>
+            <option value="approvisionneur">Approvisionneur</option>
+            <option value="modo">Modérateur</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Créer</button>
+        </form>
+        <div class="admin-security-note" style="margin:var(--sp-4) 0">
+          <p>La création utilise une instance Firebase secondaire. En production, préférez Firebase Admin SDK sur votre serveur Debian pour synchroniser les Custom Claims.</p>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table"><thead><tr><th>Email</th><th>Nom</th><th>Rôle</th><th>Actif</th><th>Actions</th></tr></thead>
+          <tbody id="usersTableBody"></tbody></table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmation — masqué par défaut (fix carré blanc) -->
+<div class="modal-overlay confirm-modal" id="confirmModal" aria-hidden="true">
+  <div class="confirm-dialog" role="dialog" aria-modal="true">
+    <h3 id="confirmTitle">Confirmer</h3>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-secondary" id="confirmCancel">Annuler</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Détail commande -->
+<div class="modal-overlay order-modal" id="orderModal" aria-hidden="true">
+  <div class="modal order-modal-content">
+    <div class="modal-header">
+      <h2 id="orderModalTitle">Commande</h2>
+      <button type="button" class="modal-close" id="orderModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body order-modal-body" id="orderModalBody"></div>
+  </div>
+</div>
+
+<script type="module">
+  document.getElementById('deniedLogout')?.addEventListener('click', () => window._mmAuth?.signOut());
+</script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
